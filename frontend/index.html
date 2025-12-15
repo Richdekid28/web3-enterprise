@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Web3 Enterprise — Connect</title>
+</head>
+<body>
+	<button id="connectBtn">Connect Wallet</button>
+
+	<script>
+	async function connect() {
+		if (typeof window.ethereum === 'undefined') {
+			alert('No Web3 wallet detected');
+			return;
+		}
+		try {
+			const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+			alert('Connected: ' + accounts[0]);
+		} catch (err) {
+			console.error('connect failed', err);
+			alert('Connection rejected');
+		}
+	}
+
+	document.getElementById('connectBtn').addEventListener('click', connect);
+	</script>
+</body>
+</html>
